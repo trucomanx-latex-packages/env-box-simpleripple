@@ -109,6 +109,7 @@
 
 \newcommand{\NewEnvBoxSimpleRippleGlobal}[4][,]
 {
+\DefLenCtxVar{#2}{AmplitudeLength}
 \DefLenCtxVar{#2}{ThicknessLength}
 \DefLenCtxVar{#2}{BeforeSpaceLength}
 \DefLenCtxVar{#2}{AfterSpaceLength}
@@ -135,6 +136,7 @@
 \define@key{NewEnvBoxSimpleRippleGlobalKeys}{ShadowColor}{\DefCtxVar{#2}{ShadowColor}{##1}}
 %
 \define@key{NewEnvBoxSimpleRippleGlobalKeys}{ThicknessLength}{\SetLenCtxVar{#2}{ThicknessLength}{##1}}
+\define@key{NewEnvBoxSimpleRippleGlobalKeys}{AmplitudeLength}{\SetLenCtxVar{#2}{AmplitudeLength}{##1}}
 \define@key{NewEnvBoxSimpleRippleGlobalKeys}{BeforeSpaceLength}{\SetLenCtxVar{#2}{BeforeSpaceLength}{##1}}
 \define@key{NewEnvBoxSimpleRippleGlobalKeys}{AfterSpaceLength}{\SetLenCtxVar{#2}{AfterSpaceLength}{##1}}
 
@@ -156,7 +158,8 @@ FrameColor=red!50!black,
 TitleColor=blue,
 TitleBackColor=blue!30!white,
 TitleFont=\bfseries,
-ThicknessLength=1.5pt,
+ThicknessLength=1pt,
+AmplitudeLength=2pt,
 BeforeSpaceLength=4pt,
 AfterSpaceLength=4pt,
 ImageObject={\color{blue}\ding{113}},
@@ -220,14 +223,14 @@ number within=\DatCtxVar{#2}{CounterWith}
   extras unbroken and first={%
 borderline north=%
 {\DatCtxVar{#2}{ThicknessLength}}%
-{-0.5\DatCtxVar{#2}{ThicknessLength}}%
-{\DatCtxVar{#2}{FrameColor},decoration={zigzag,amplitude=\DatCtxVar{#2}{ThicknessLength}},decorate}%
+{-0.5\DatCtxVar{#2}{AmplitudeLength}}%
+{\DatCtxVar{#2}{FrameColor},decoration={zigzag,amplitude=\DatCtxVar{#2}{AmplitudeLength}},decorate}%
 },
   extras unbroken and last={%
 borderline south=%
 {\DatCtxVar{#2}{ThicknessLength}}%
-{\DatCtxVar{#2}{ThicknessLength}}%
-{\DatCtxVar{#2}{FrameColor},decoration={zigzag,amplitude=\DatCtxVar{#2}{ThicknessLength}},decorate}%
+{-0.5\DatCtxVar{#2}{AmplitudeLength}}%
+{\DatCtxVar{#2}{FrameColor},decoration={zigzag,amplitude=\DatCtxVar{#2}{AmplitudeLength}},decorate}%
 },
   %
   width=\linewidth,
