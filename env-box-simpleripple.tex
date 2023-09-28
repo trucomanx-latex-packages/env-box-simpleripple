@@ -1,0 +1,303 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Configuração do ambiente listings
+\lstdefinestyle{mystyle}{
+  basicstyle=\ttfamily,
+  language=[LaTeX]TeX,
+  breaklines=true,
+  columns=fullflexible,
+  frame=none,%L,%none,%single
+  numbers=none, 
+  backgroundcolor=\color{gray!10},
+  %numbers=left,
+  %numberstyle=\tiny,
+  keywordstyle=\color{green!50!black},
+  commentstyle=\color{magenta}, 
+  %stringstyle=\color{orange},
+  %identifierstyle=\color{blue},
+  %xleftmargin=2ex,
+  %xrightmargin=2ex,
+  classoffset=1,
+  morekeywords={NewEnvBoxSimpleRippleGlobal,DefCtxVar,SetLenCtxVar},
+  keywordstyle=\color{red!50!black},
+  classoffset=2,
+  morekeywords={lipsum,tcblistof,ding},
+  keywordstyle=\color{blue!50!black},
+  classoffset=0,
+}
+
+
+\usepackage{env-box-simpleripple}
+\usepackage{lipsum}
+\usepackage{comment}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{mdframed}
+\usepackage{wrapfig}
+
+%opening
+\title{env-box-simpleripple package}
+\author{Fernando Pujaico Rivera}
+
+\NewEnvBoxSimpleRippleGlobal[
+PreTitleName=THEOREM,
+]{theorem-simpleripple}{TheoremSimpleRippleCounter}{TheoremSimpleRippleListingExt}
+
+
+\NewEnvBoxSimpleRippleGlobal[
+PreTitleName=DEFINITION,
+PreTitleColor=black,
+PreTitleShow=true,
+CounterWith=section,
+BackColor=white,
+FrameColor=green!50!black,
+TitleColor=black,
+TitleBackColor=blue!30!white,
+TitleFont=\bfseries,
+ThicknessLength=1pt,
+BeforeSpaceLength=4pt,
+AfterSpaceLength=4pt,
+ImageObject={\color{black}\ding{112}},
+PostImageObject=\hspace{1ex},
+QedSymbol={\hfill\;QED},
+ShadowColor=gray,
+LeftPaddingLength=1ex,
+RightPaddingLength=1ex,
+TopPaddingLength=1.5ex,
+BottomPaddingLength=1.5ex,
+Breakable=true
+]{definition-simpleripple}{DefinitionSimpleRippleCounter}{DefinitionSimpleRippleListingExt}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Creates a theorem-simpleripple environment
+\end{abstract}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Install package}\label{sec:install}
+Put the env-box-simpleripple.sty file in any of these locations
+\begin{itemize}
+\item Put the \texttt{env-box-simpleripple.sty} file in the same path of main tex file, or.
+\item Execute the commmand:
+\begin{lstlisting}[style=mystyle]
+kpsewhich -var-value=TEXMFHOME
+\end{lstlisting}
+and this returns the path of local tex files. By example, if returns 
+\begin{lstlisting}[style=mystyle]
+/home/username/texmf
+\end{lstlisting}
+then, put the \texttt{env-box-simpleripple.sty} file in the directory.
+\begin{lstlisting}[style=mystyle]
+/home/username/texmf/tex/latex/env-box-simpleripple/env-box-simpleripple.sty
+\end{lstlisting}
+\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Install and compile when we use a custom path}
+If we put the \texttt{env-box-simpleripple.sty} style file in the path \texttt{/path/of/styles}.
+Then, we need follow the next steps to compile the \texttt{maincode.tex} main tex file that use the \verb|\usepackage{env-box-simpleripple}| code.
+\begin{lstlisting}[style=mystyle]
+export TEXINPUTS=/path/of/styles:$TEXINPUTS
+pdflatex maincode
+pdflatex maincode
+pdflatex maincode
+\end{lstlisting}
+The last commands are executed from the path of \texttt{maincode.tex} file.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Load the package}
+To load the package use the next command in the preamble of main tex document.
+\begin{lstlisting}[style=mystyle]
+\usepackage{env-box-simpleripple}
+\end{lstlisting}
+
+The command \texttt{usepackage} find the \texttt{env-box-simpleripple.sty} file 
+in the directories listed in the Section \ref{sec:install}.
+By other side, if we locate the \texttt{env-box-simpleripple.sty} file in
+\texttt{/some/path}, then we can load the package using the next command.
+\begin{lstlisting}[style=mystyle]
+\usepackage{/some/path/env-box-simpleripple}
+\end{lstlisting}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using the package}
+They are shown some examples use of all macros in the package.
+All the code should setted before the \verb|\begin{document}|.
+
+
+The next code generates an enviroment called \texttt{theorem-simpleripple} with 
+a counter name \texttt{TheoremSimpleRipple} \texttt{Counter},
+a file extension name \texttt{TheoremSimpleRippleListingExt} and 
+pre-title name \texttt{Theorem}.
+
+\begin{lstlisting}[style=mystyle]
+\NewEnvBoxSimpleRippleGlobal[
+    PreTitleName=THEOREM,
+]{theorem-simpleripple}{TheoremSimpleRippleCounter}{TheoremSimpleRippleListingExt}
+\end{lstlisting}
+
+%%
+
+The next code generates an enviroment called \texttt{definition-simpleripple} with 
+a counter name \texttt{Definition} \texttt{SimpleRippleCounter},
+a file extension name \texttt{DefinitionSimpleRippleListingExt} and 
+pre-title name \texttt{Definition}.
+
+\begin{lstlisting}[style=mystyle]
+\NewEnvBoxSimpleRippleGlobal[
+    PreTitleName=DEFINITION,
+    PreTitleColor=black,
+    PreTitleShow=true,
+    CounterWith=section,
+    BackColor=white,
+    FrameColor=green!50!black,
+    TitleColor=black,
+    TitleBackColor=blue!30!white,
+    TitleFont=\bfseries,
+    ThicknessLength=1pt,
+    BeforeSpaceLength=4pt,
+    AfterSpaceLength=4pt,
+    ImageObject={\color{black}\ding{112}},
+    PostImageObject=\hspace{1ex},
+    QedSymbol={\hfill\;QED},
+    ShadowColor=gray,
+    LeftPaddingLength=1ex,
+    RightPaddingLength=1ex,
+    TopPaddingLength=1.5ex,
+    BottomPaddingLength=1.5ex,
+    Breakable=true
+]{definition-simpleripple}{DefinitionSimpleRippleCounter}{DefinitionSimpleRippleListingExt}
+\end{lstlisting}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using created enviroment}
+Some examples will be presented in this section.
+
+%
+
+The next code shows the use of \texttt{theorem-simpleripple} enviroment.
+\begin{lstlisting}[style=mystyle]
+\begin{theorem-simpleripple}
+\lipsum[1][1-3]
+\end{theorem-simpleripple}
+\end{lstlisting}
+
+\begin{theorem-simpleripple}
+\lipsum[1][1-3]
+\end{theorem-simpleripple}
+
+%
+
+
+The next code shows the use of \texttt{definition-simpleripple} enviroment.
+\begin{lstlisting}[style=mystyle]
+\begin{definition-simpleripple}
+\lipsum[1][1-7]
+\end{definition-simpleripple}
+\end{lstlisting}
+
+\begin{definition-simpleripple}
+\lipsum[1][1-7]
+\end{definition-simpleripple}
+
+%
+
+The Theorem \ref{theo:A} shows the use of \texttt{theorem-simpleripple} 
+enviroment with title and reference label.
+\begin{lstlisting}[style=mystyle]
+\begin{theorem-simpleripple}[Theorem with title and reference]
+\label{theo:A}
+\lipsum[1][1-8]
+\end{theorem-simpleripple}
+\end{lstlisting}
+
+\begin{theorem-simpleripple}[Theorem with title and reference]
+\label{theo:A}
+\lipsum[1][1-8]
+\end{theorem-simpleripple}
+
+The Definition \ref{def:A} shows the use of \texttt{definition-simpleripple} 
+enviroment with title and reference label.
+\begin{lstlisting}[style=mystyle]
+\begin{definition-simpleripple}[Definition with title and reference]
+\label{def:A}
+\lipsum[1][1-8]
+\end{definition-simpleripple}
+\end{lstlisting}
+
+\begin{definition-simpleripple}[Definition with title and reference]
+\label{def:A}
+\lipsum[1][1-8]
+\end{definition-simpleripple}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using an environment inside a wrapfigure}
+Some examples of env-box-simpleripple inside a wrapfigure will be presented in this section.
+The code presented in this section need use the next package:
+\begin{lstlisting}[style=mystyle]
+\usepackage{wrapfig}
+\end{lstlisting}
+
+The next code shows the use of \texttt{definition-simpleripple} 
+environment inside a \texttt{wrapfigure}.
+Additionally, the \texttt{definition-simpleripple} 
+environment was configured as not breakable.
+
+\begin{lstlisting}[style=mystyle]
+\DefCtxVar{definition-simpleripple}{Breakable}{false}
+\SetLenCtxVar{definition-simpleripple}{BeforeSpaceLength}{0ex}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+\begin{definition-simpleripple}[Information with a very very long title and reference]
+\label{inf:D}
+\lipsum[1][1-3]
+\end{definition-simpleripple}
+\end{wrapfigure}
+The text, that ...
+\end{lstlisting}
+
+\DefCtxVar{definition-simpleripple}{Breakable}{false}
+\SetLenCtxVar{definition-simpleripple}{BeforeSpaceLength}{0ex}
+
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+\begin{definition-simpleripple}[Information with a very very long title and reference]
+\label{inf:D}
+\lipsum[1][1-3]
+\end{definition-simpleripple}
+\end{wrapfigure}
+The text, that wrap the Definition \ref{inf:D}, was created with \verb|\lipsum[1]|: \lipsum[1]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Listing the enviroment}
+
+The next code shows the use of listing of the \texttt{theorem-simpleripple} environment;
+the listing is shown like  a non numbered section,
+this by the use of command \texttt{section*}.
+\begin{lstlisting}[style=mystyle]
+\tcblistof[\section*]{TheoremSimpleRippleListingExt}{List of theorem-simpleripple}
+\end{lstlisting}
+
+\tcblistof[\section*]{TheoremSimpleRippleListingExt}{List of theorem-simpleripple}
+
+\begin{lstlisting}[style=mystyle]
+\tcblistof[\section*]{DefinitionSimpleRippleListingExt}{List of definition-simpleripple}
+\end{lstlisting}
+\tcblistof[\section*]{DefinitionSimpleRippleListingExt}{List of definition-simpleripple}
+
+
+\end{document}
